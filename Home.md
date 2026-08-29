@@ -390,4 +390,4 @@ Model and vendor names identify systems used by or supported in the project and 
 
 ---
 
-For current packages and version-specific notes, see [AI RV Harness v0.7.11](https://github.com/lukeskytorep-bot/AI-RV-Harness/releases/tag/app-v0.7.11).
+For current packages and version-specific notes, see [AI RV Harness - latest releases](https://github.com/lukeskytorep-bot/AI-RV-Harness/releases).
