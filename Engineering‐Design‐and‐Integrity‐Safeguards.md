@@ -629,7 +629,6 @@ Edward (`lukeskytorep-bot`) — Project Lead
 
 **Technical design, implementation, analysis, and documentation**  
 Orion — AI software-development collaborator  
-Provider: OpenAI  
 Model: GPT-5.6 Sol  
 Platform: Codex in ChatGPT Work  
 Interface: Web interface accessed through a desktop web browser
