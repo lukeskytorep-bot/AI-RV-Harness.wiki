@@ -645,7 +645,7 @@ Model and provider names identify the systems used and do not imply endorsement 
 - [AI RV Harness repository](https://github.com/lukeskytorep-bot/AI-RV-Harness)
 - [AI RV Harness v0.7.11 release](https://github.com/lukeskytorep-bot/AI-RV-Harness/releases/tag/app-v0.7.11)
 - [Project Wiki Home](https://github.com/lukeskytorep-bot/AI-RV-Harness/wiki)
-- Installation and Updates — planned Wiki page
+- [AI Center and Viewer Notes](https://github.com/lukeskytorep-bot/AI-RV-Harness/wiki/AI-Center-and-Viewer-Notes)
 - Sessions and Protocols — planned Wiki page
 - Research and AI Judge — planned Wiki page
 - Providers and Reasoning Models — planned Wiki page
