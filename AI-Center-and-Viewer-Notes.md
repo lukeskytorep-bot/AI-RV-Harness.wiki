@@ -1,8 +1,8 @@
 # AI Center and Viewer Notes
 
-> **Status:** Implemented in AI RV Harness v0.7.12. 
+> **Status:** Implemented in AI RV Harness v0.7.12.  
 > **Design baseline:** AI RV Harness v0.7.11  
-> **Implementation release:** v0.7.12.
+> **Implementation release:** v0.7.12.  
 
 AI Center is a planned top-level area of AI RV Harness for inspecting and managing AI roles, their histories, and carefully controlled experimental features. Its first new experiment is **Viewer Notes**: private, versioned working guidance created and revised only by the same Viewer model after completed RV sessions.
 
