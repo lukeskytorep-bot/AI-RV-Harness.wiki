@@ -1,25 +1,25 @@
 # AI Center and Viewer Notes
 
-> **Status:** Implemented in AI RV Harness v0.7.12.  
+> **Status:** Implemented experimental feature in AI RV Harness v0.7.12  
 > **Design baseline:** AI RV Harness v0.7.11  
-> **Implementation release:** v0.7.12.  
+> **Implementation release:** AI RV Harness v0.7.12
 
-AI Center is a planned top-level area of AI RV Harness for inspecting and managing AI roles, their histories, and carefully controlled experimental features. Its first new experiment is **Viewer Notes**: private, versioned working guidance created and revised only by the same Viewer model after completed RV sessions.
+AI Center is a top-level area of AI RV Harness for inspecting and managing AI roles, their histories, and carefully controlled experimental features. Its first experiment is **Viewer Notes**: private, versioned working guidance created and revised only by the same Viewer identity after completed Training targets.
 
-This page describes the approved product direction. It is not a claim that the feature is already available in the current release.
+This page describes the implemented behavior. Viewer Notes remain experimental: implementation status does not establish that they improve RV performance.
 
 ## Why AI Center is a top-level section
 
-AI Center will have its own button in the main left navigation, alongside areas such as Training and Profiles. It will not belong to one Workspace.
+AI Center has its own button in the main left navigation, alongside areas such as Training and Profiles. It does not belong to one Workspace.
 
 The active Profile defines the ownership boundary. By default, AI Center shows activity from all Workspaces belonging to that Profile. An optional Workspace filter narrows the displayed sessions and runs without creating separate notes or changing their owner.
 
-The initial modules are:
+The implemented modules are:
 
 - **Overview / AI Identities** — Viewer, Monitor, and Judge routes used by the active Profile;
 - **AI Monitor** — the existing Monitor configuration and run history, moved without changing its behavior or data;
 - **Viewer Notes** — current notes, immutable version history, capacity, usage, and research snapshots;
-- **AI Judge** — a possible future information and calibration area, not part of the first implementation.
+- **AI Judge** — a separate evaluation feature. Its protected System Prompt is available in English and Polish under **Settings → About & Protocols**; mutable Judge Notes are not implemented.
 
 Existing links to AI Monitor should redirect to `AI Center → AI Monitor`, preserving a Workspace filter when practical.
 
@@ -46,33 +46,35 @@ They are not:
 - fine-tuning, LoRA, or a change to model weights;
 - a place to preserve the identity of a specific target.
 
-Only the same Viewer identity may create or revise its notes. A person cannot edit the text of an individual version. Human-authored guidance belongs in the System Prompt. The owner of the local data may still disable notes, export them, restore an older immutable version with a warning, or delete the entire history as an explicit privacy operation.
+Only the same Viewer identity may create or revise its notes, and new versions are created only by the Training flow. A person cannot edit the text of an individual version. Human-authored guidance belongs in the System Prompt. The owner of the local data may still disable notes for a session or restore an older immutable version with a warning. Permanent deletion is reserved for a later data-management update.
 
 ## Simple session control
 
-Supported Training, automatic RV Session, monitored RV Session, and Manual RV Session screens will show one simple control:
+Training and supported RV Session screens show one simple control:
 
 ```text
 Viewer Notes   [ ON ]
 ```
 
-The switch is **ON by default**. Version numbers, token usage, and history do not clutter the session setup. A short tooltip explains that ON uses the current notes and allows the same Viewer to review them after Reveal. Full details remain in AI Center.
+The switch is **ON by default**. Version numbers, token usage, and history do not clutter the session setup. Full details remain in AI Center. The effect of the switch depends on the workflow:
 
-- **ON:** the active notes snapshot is included in the session and post-session reflection is enabled.
-- **OFF:** no notes are included and no notes reflection is run after the session.
+- **Training ON:** the active notes snapshot is included in the session and the same Viewer may review it after Reveal and its own post-Reveal assessment. A completed Training target can create at most one new notes version.
+- **Ordinary RV Session ON:** the active notes snapshot is included as read-only context. Automatic, monitored, and Manual RV Sessions never create or revise Viewer Notes.
+- **OFF:** no Viewer Notes snapshot is included. In Training, no notes reflection is run for that target.
 
-If no notes exist yet, ON permits the same Viewer to create the first version after a qualifying completed session.
+If no notes exist yet, Training ON permits the same Viewer to create the first version after a qualifying completed Training target. Ordinary RV Sessions can consume existing notes but cannot create the first version.
 
 ## Session and reflection order
 
-The order is an integrity boundary, especially in monitored sessions:
+The order is an integrity boundary in Training:
 
 1. the blind Viewer evidence is sealed;
 2. the target is revealed;
 3. the Viewer gives its own post-Reveal assessment;
 4. if Viewer Notes were ON, the same Viewer reviews its notes;
-5. only after that may the AI Monitor provide its post-Reveal review;
-6. AI Judge and later operator discussion remain separate.
+5. AI Monitor, AI Judge, and later operator discussion remain separate and are not supplied to the notes reflection.
+
+This reflection sequence does not run after ordinary automatic, monitored, or Manual RV Sessions. Those workflows treat the captured Viewer Notes snapshot as read-only context.
 
 The reflection packet contains only:
 
@@ -94,13 +96,15 @@ Every accepted update creates a complete, immutable new version. Text patches an
 
 A valid update becomes active automatically because the notes are the model's own decision. There is no human approval step. Previous versions remain available for audit and research.
 
-The planned capacity levels are 1,024, 2,048, 4,096, and 8,192 estimated tokens, with 1,024 as the initial default. Harness uses a shared conservative estimate:
+The available capacity levels are 1,024, 2,048, 4,096, and 8,192 estimated tokens, with 1,024 as the initial default. Harness uses a shared conservative estimate:
 
 `ceil((characters / 3.5) × 1.15)`
 
 Capacity may be increased. It may be reduced only when the current notes already fit within the lower level. Harness never truncates notes to satisfy a lower limit.
 
-## Canonical post-session reflection prompt
+If the first valid `UPDATE` exceeds capacity, Harness gives the same Viewer one content retry with the rejected complete proposal and exact size estimates. A second over-capacity result is recorded as `FAILED_CAPACITY`; Harness does not truncate the notes or make a third attempt.
+
+## Canonical Training reflection prompt
 
 The following is the approved English prompt. Localized sessions use an equivalent localized version. Harness may add a technical role envelope, safe data delimiters, and immutable control fields without changing the meaning or allowed evidence.
 
@@ -159,19 +163,16 @@ Reasoning-capable models may reason normally. Provider reasoning fields and fina
 
 ## AI Center Viewer Notes screen
 
-The Viewer Notes module is expected to show:
+The Viewer Notes module shows:
 
 - the current read-only notes;
 - capacity and current estimated use;
 - immutable version history and model-written change summaries;
-- the source session and Workspace for each version;
-- sessions that used each snapshot;
-- frozen Research snapshots;
 - reflection outcomes such as `UPDATE`, `NO_CHANGE`, or a technical failure;
 - route status and identity metadata;
-- an expandable **How Viewer Notes work** guide at the bottom.
+- an expandable **How AI Center works** guide in Overview.
 
-The help guide will explain ownership, the ON/OFF behavior, the post-Reveal update order, the exclusion of Monitor and Judge material, the inability to edit version text, and the difference between Viewer Notes and the System Prompt.
+The guide explains Profile-wide ownership, the ON/OFF behavior, Training-only updates, the post-Reveal update order, the exclusion of Monitor and Judge material, immutable versions, Research snapshots, and the difference between Viewer Notes and the System Prompt.
 
 ## Research design
 
@@ -188,14 +189,14 @@ Notes cannot update during the locked experiment, and no catch-up update runs af
 
 The standard `3 + 3 + 2 + 2` rubric remains unchanged:
 
-- target correspondence: 0–3;
-- specificity: 0–3;
-- internal coherence: 0–2;
-- signal-to-noise / penalty control: 0–2.
+- Gestalt: 0–3;
+- verifiable features: 0–3;
+- activity, function, or event: 0–2;
+- confabulation control: 0–2.
 
 ## Integrity and failure handling
 
-The implementation plan includes safeguards learned from open-source agent-memory systems:
+The implementation includes safeguards informed by open-source agent-memory systems:
 
 - full-version updates instead of fragile text patches;
 - immutable snapshots and hashes for sessions and Research;
@@ -205,7 +206,7 @@ The implementation plan includes safeguards learned from open-source agent-memor
 - no fallback to another model for a notes update;
 - route and capability drift checks;
 - no raw API keys, hidden reasoning, blind targets, or full notes in ordinary diagnostic logs;
-- safe rendering and deterministic rejection of target codes, session codes, delimiter breakouts, or oversized output.
+- safe rendering, reserved-delimiter rejection, schema validation, capacity enforcement, and stale-base protection.
 
 These safeguards validate provenance and structure. They are not editorial censorship: multi-sentence, unconventional, or operator-disagreed advice remains valid when it belongs to the same Viewer, fits the capacity, and does not identify the specific target.
 
@@ -222,14 +223,13 @@ Only after basic Viewer Notes demonstrate value, a future experiment may let the
 
 The material would be supplied only after the Viewer requests it, recorded in the reflection snapshot, and tested separately. Full historical versions should be loaded only when explicitly requested to avoid wasting context.
 
-### Monitor and Judge areas
+### Monitor and Judge notes
 
-Monitor Notes would require a separate identity, history, timing rule, and controlled experiment. Viewer and Monitor notes must never be merged. A future AI Judge area may present calibration and scoring history, but mutable Judge Notes are not planned because they could undermine rubric stability.
+Monitor Notes would require a separate identity, history, timing rule, and controlled experiment. Viewer and Monitor notes must never be merged. AI Monitor and AI Judge already have implemented interfaces and histories outside Viewer Notes, but mutable Judge Notes are not planned because they could undermine rubric stability.
 
 ## Credits and provenance
 
 - **Project direction:** Edward
 - **Engineering design and documentation:** Orion via Active Model — GPT-5.6-Sol, ChatGPT web interface
 
-This design is aligned with the AI RV Harness v0.7.11 architecture. Implementation details and the target release remain subject to code review, migration review, automated tests, and practical session testing.
-
+This design was implemented in AI RV Harness v0.7.12 and remains aligned with the current v0.7.13 architecture. It remains experimental and should continue to be evaluated through automated checks and practical sessions before its effect on RV performance is treated as established.
