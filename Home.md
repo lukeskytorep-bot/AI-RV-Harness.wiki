@@ -440,26 +440,6 @@ AI RV Harness is a human-led project created by Edward (`lukeskytorep-bot`) in c
 
 Model and vendor names identify systems used by or supported in the project and do not imply endorsement by their providers.
 
-## Recommended Wiki structure
-
-This page can serve as the Wiki **Home** page. As documentation grows, the following focused pages would keep it maintainable:
-
-1. **Installation and Updates** — platform packages, attestations, backups, and migration guidance.
-2. **Quick Start** — first provider, Profile, Workspace, target, and first session.
-3. **Sessions and Protocols** — Conversation, Manual RV, Full RCP, RV Lite, Telepathic, and Custom flows.
-4. **AI Center, Viewer Notes, AI Monitor, and Reasoning Models** — role boundaries, experimental memory, response separation, retries, and troubleshooting.
-5. **Targets and Training** — target types, images, full/partial curricula, checkpoints, Viewer Notes reflection, and evaluation.
-6. **Research and AI Judge** — Preflight, Experiment Lock, Viewer Notes Impact, randomization, frozen scoring, and unblinding.
-7. **Providers and Model Settings** — configuration, credentials, capabilities, reasoning controls, and vision support.
-8. **Privacy, Security, and Evidence Integrity** — local storage, transmitted data, credentials, Viewer Notes identity, sealing, and audits.
-9. **Backup, Archive, Recovery, and Exports** — database safety, non-destructive archive rules, and artifact formats.
-10. **Development and Contribution Guide** — architecture, source map, tests, workflows, and release process.
-11. **Troubleshooting** — provider failures, incomplete reasoning responses, unsupported images, and safe resume behavior.
-12. **Version History** — links to public release notes without duplicating the main documentation.
-
-The Home page should remain a stable overview. Detailed operational instructions, private development plans, and version-specific diagnostics should move to the focused pages above as they are created.
-
-
 ---
 
 For current public packages and version-specific notes, see the project's [GitHub Releases](https://github.com/lukeskytorep-bot/AI-RV-Harness/releases).
