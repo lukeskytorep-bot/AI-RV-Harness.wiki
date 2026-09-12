@@ -1,4 +1,4 @@
-# Development Status — v0.7.13
+# Development Status - v0.7.13
 
 > **Not a public release yet.**  
 > **Latest public release:** v0.7.12  
