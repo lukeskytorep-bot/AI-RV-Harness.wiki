@@ -34,7 +34,7 @@ For data and trust boundaries:
 
 For the current development branch:
 
-- [Development Status - v0.7.13](Development-Status-v0.7.13)
+- [Development Status - v0.7.13](Development - Status-v0.7.13)
 - [Development Architecture and Contributing](Development-Architecture-and-Contributing)
 
 ## Core concepts
