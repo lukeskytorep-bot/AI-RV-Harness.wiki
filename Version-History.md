@@ -30,12 +30,14 @@ The development line focuses on:
 - flat Conversations;
 - broader data lifecycle;
 - Viewer Notes source provenance;
+- Viewer Learning with immutable Field Guide history, Training updates and controlled Research snapshots;
+- SQLite schema 24 plus a compatibility epoch for legacy databases;
 - controlled permanent deletion;
 - Rust provider modularization;
 - lazy-loaded heavy routes;
 - WebView/Tauri/SQLite security hardening;
 - architecture-boundary enforcement;
-- final compatibility/runtime validation.
+- completed modularization Stages 1–9 and continuing per-candidate runtime/release validation.
 
 For the precise current state, see [Development Status — v0.7.13](Development-Status-v0.7.13).
 
