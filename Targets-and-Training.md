@@ -44,13 +44,19 @@ The v0.7.13 development line further hardens Resume so that already completed Vi
 
 Training can use up to three AI Judges where evaluation is enabled. Judge outputs are stored separately from the Viewer evidence and follow the same structured scoring contract used elsewhere.
 
-## Viewer Notes in Training
+## Viewer Learning in Training
 
-Viewer Notes updates are deliberately limited to Training.
+Viewer Notes and Field Guide updates are deliberately limited to Training.
 
-After a target is complete, blind evidence is sealed, Reveal is known, and the Viewer has completed its own review, the same Viewer identity may decide whether its notes should change.
+After a target is complete, blind evidence is sealed and Reveal is known, the durable learning order is:
 
-Ordinary RV Sessions and Research do not create Viewer Notes updates.
+1. Viewer post-Reveal Review;
+2. Field Guide Update using the same-language Field Perception Lexicon;
+3. Viewer Notes Reflection.
+
+Each update belongs to the same exact Viewer identity. Capacity validation never silently truncates content, and Resume must not repeat a completed paid stage.
+
+Ordinary RV Sessions and Research do not create Viewer Notes or Field Guide updates.
 
 ## Archive and deletion in v0.7.13 development
 
