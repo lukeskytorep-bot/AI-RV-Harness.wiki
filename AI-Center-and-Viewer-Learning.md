@@ -1,10 +1,10 @@
-# AI Center and Viewer Notes
+# AI Center and Viewer Learning
 
 > **Public implementation:** v0.7.12  
 > **Current development alignment:** v0.7.13  
 > **Status:** Implemented experimental feature
 
-AI Center is a Profile-wide area for AI-role information and carefully controlled experimental features. Viewer Notes are private, versioned procedural guidance associated with one exact Viewer identity.
+AI Center is a Profile-wide area for AI-role information and carefully controlled experimental features. Viewer Learning contains two separate versioned records associated with one exact Viewer identity: Viewer Notes and the trainable Field Guide.
 
 Implementation status does **not** establish that Viewer Notes improve RV performance. They remain an experimental feature intended for controlled evaluation.
 
@@ -17,6 +17,7 @@ Implemented areas include:
 - AI identities / overview;
 - AI Monitor configuration and history;
 - Viewer Notes;
+- Field Guide history, capacity and activation;
 - AI Judge-related information and protected prompt access elsewhere in Settings.
 
 ## Viewer Notes identity
@@ -52,15 +53,16 @@ This rule is fundamental:
 
 Supported ordinary RV Sessions may use the current frozen Viewer Notes snapshot as read-only context when enabled, but Automatic, Monitored, and Manual RV Sessions never create or revise Viewer Notes.
 
-## Training reflection order
+## Training learning order
 
 For a qualifying Training target:
 
 1. blind Viewer evidence is sealed;
 2. target Reveal becomes available;
 3. Viewer completes its own post-Reveal assessment;
-4. the same Viewer may reflect on its Viewer Notes;
-5. Monitor opinions, Judge results, and later operator discussion remain excluded from that reflection input.
+4. the same Viewer may update its Field Guide using its frozen Field Guide, sealed blind record, Reveal, own review and the same-language Field Perception Lexicon;
+5. the same Viewer may then reflect on Viewer Notes;
+6. Monitor opinions, Judge results, and later operator discussion remain excluded from learning input.
 
 The Viewer can return:
 
@@ -82,7 +84,13 @@ Notes are not silently truncated to fit a lower capacity. Previous versions rema
 
 ## Research use
 
-Research can lock a specific Viewer Notes version as an experimental condition. The selected version and provenance are frozen with the study design, Viewer Notes do not update during the locked study, and Judge evaluation remains blind to the experimental condition.
+Ordinary Research independently controls Viewer Notes `OFF/CURRENT` and Field Guide `OFF/CURRENT`. Enabled current content is frozen at Experiment Lock and never replaced by later Profile drift or Resume. Research is read-only and creates no learning versions.
+
+Viewer Notes Impact compares No Notes with frozen current Viewer Notes while holding one common frozen Field Guide setting across both conditions. Prompt Research either compares manual prompt variants or lets the operator select two to four of the six most recent Field Guide versions for the exact Viewer identity and language.
+
+## Field Guide
+
+The effective normal Viewer prompt is composed from **Locked Core Identity + Locked Base Vocabulary + optional trainable Field Guide**. Turning the Field Guide off never removes the two locked layers or protocol rules. Field Guide versions are immutable, language-specific and exact-identity scoped, with capacities 2,048, 4,096 or 8,192 estimated tokens. Humans choose capacity and may restore an older version as a new auditable activation, but they do not directly edit immutable version text.
 
 ## v0.7.13 provenance hardening
 
