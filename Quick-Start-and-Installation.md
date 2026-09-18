@@ -23,7 +23,7 @@ An attestation verifies provenance. It does not replace code signing and does no
 
 AI RV Harness stores primary project data locally. Before a major upgrade, create a current backup from the application.
 
-The development v0.7.13 line validates databases through migration 23 and retains compatibility checks for older databases, but a personal backup remains the sensible safety net.
+The development v0.7.13 line uses schema 24. Only the exact compatible green schema 23 boundary upgrades automatically to 24. Public/legacy databases are stopped before migration and offered a preservation/start-fresh path; keep a personal backup and retain v0.7.12 when access to legacy data is required.
 
 ## 3. Create or select a Profile
 
