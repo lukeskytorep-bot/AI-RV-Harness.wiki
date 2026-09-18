@@ -2,7 +2,7 @@
 
 > **Latest public release:** v0.7.12  
 > **Current development line:** v0.7.13  
-> **Development status:** Stage 8 verified; Stage 9 pre-runtime validation passed; final desktop runtime smoke remains required  
+> **Development status:** modularization Stages 1–9 completed; current v0.7.13 candidates still require their own GitHub Actions and desktop release smoke  
 > **Platforms:** Windows and Linux  
 > **Source license:** MIT  
 > **Last documentation review:** 12 September 2026
@@ -34,7 +34,7 @@ For data and trust boundaries:
 
 For the current development branch:
 
-- [Development Status - v0.7.13](Development-Status-v0.7.13)
+- [Development Status — v0.7.13](Development-Status-v0.7.13)
 - [Development Architecture and Contributing](Development-Architecture-and-Contributing)
 
 ## Core concepts
@@ -66,6 +66,8 @@ v0.7.13 also adds or completes:
 - unified Archive/Restore for Profiles, Workspaces, Conversations, ordinary RV Sessions, Training, Research, and My Targets;
 - Deletion Preview and controlled permanent deletion for those supported object types;
 - stronger Viewer Notes source provenance;
+- Viewer Learning with a versioned, Training-updated Field Guide separated from Viewer Notes;
+- schema 24 and a database compatibility epoch that prevents legacy databases from being silently migrated into the private v0.7.13 line;
 - credential-scoped model routing;
 - hardened native credential/provider binding;
 - native attachment selection/import without returning arbitrary file paths to the WebView;
@@ -85,8 +87,8 @@ These are development facts, not a claim that v0.7.13 is already a public releas
 | **Workspaces** | Project containers for conversations, sources, sessions, and related work. |
 | **Conversations** | Persistent ordinary model chat and Manual RV. |
 | **RV Sessions** | Controlled automatic RV workflows, Reveal, Resume, reviews, and stored session inspection. |
-| **Training** | Full or partial target curricula with durable checkpoints, Viewer self-review, Viewer Notes reflection, and optional judging. |
-| **AI Center** | Profile-wide AI identities, AI Monitor history/configuration, and Viewer Notes. |
+| **Training** | Full or partial target curricula with durable checkpoints, Viewer self-review, Field Guide Update, Viewer Notes reflection, and optional judging. |
+| **AI Center** | Profile-wide AI identities, AI Monitor history/configuration, Viewer Notes, and versioned Field Guide learning. |
 | **Research** | Locked, blinded, reproducible multi-session studies and unblinding. |
 | **Targets** | Factory Training Targets, My Targets, and supported Telepathic targets. |
 | **Settings** | Providers, credentials, models, language, appearance, backup/restore, archive/recovery, and related tools. |
@@ -103,9 +105,9 @@ The Harness includes or supports:
 
 AI Monitor mode is implemented only for protocol paths that explicitly support it. Full RCP and the Telepathic Protocol support Monitor mode; RV Lite and Custom Protocol do not.
 
-## Viewer Notes
+## Viewer Learning
 
-Viewer Notes are experimental, versioned procedural guidance owned by one exact Viewer identity. Ordinary Automatic, Monitored, and Manual RV Sessions may use a frozen Viewer Notes snapshot as read-only context. **Only completed Training targets can create a new Viewer Notes version.**
+Viewer Notes and the Field Guide are separate experimental, versioned learning records owned by one exact Viewer identity. Ordinary Automatic, Monitored, and Manual RV Sessions may use frozen snapshots as read-only context. **Only completed Training targets can create new Viewer Notes or Field Guide versions.**
 
 For details, see [AI Center and Viewer Notes](AI-Center-and-Viewer-Notes).
 
