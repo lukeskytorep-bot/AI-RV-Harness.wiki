@@ -12,7 +12,7 @@ Settings provides database backup and restore tools.
 
 A significant upgrade should begin with a current backup even when migration compatibility has automated coverage.
 
-The v0.7.13 line treats backup/restore as an integrity operation. Migration 23 is the current development migration level, and the Stage 9 compatibility audit includes both fresh databases and a representative upgrade from an older v20 database.
+The v0.7.13 line treats backup/restore as an integrity operation. Schema 24 is the current development level. Fresh 001→024 and the controlled exact-green-v23→v24 boundary are tested; public/legacy databases are handled by a compatibility epoch instead of being silently upgraded.
 
 ## Archive / Restore
 
@@ -71,19 +71,20 @@ Migration 022 separates live source references from immutable Viewer Notes sourc
 
 ## Migration compatibility
 
-The current development chain is `001–023`.
+The current development chain is `001–024`.
 
-The final modularization audit checks:
+The current compatibility checks cover:
 
-- fresh database migration through 23;
-- representative upgrade from migration 20 to 23;
+- fresh database migration through 24;
+- controlled exact-green-v23 → v24 upgrade;
+- rejection/preservation flow for legacy, interrupted, future or inconsistent databases before `Database.load()`;
 - preservation of legacy Conversation data;
 - Session/Target snapshots;
 - Research assignment snapshots;
 - Viewer Notes provenance;
 - foreign-key integrity.
 
-No migration 024 belongs to the current Stage 9 candidate.
+Migration 024 adds Viewer Field Guide storage. It does not create a trained Field Guide from a preserved legacy prompt or guess Viewer identity/language.
 
 ## Exports
 
