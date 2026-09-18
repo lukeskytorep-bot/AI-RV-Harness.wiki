@@ -64,7 +64,13 @@ The Viewer Notes Impact design compares:
 - No Notes;
 - one locked Frozen Viewer Notes snapshot.
 
-The selected notes identity/version/content hash are part of the locked condition. Viewer Notes do not update during the study, and the Judge remains blind to the condition.
+The selected notes identity/version/content hash are part of the locked condition. One common Field Guide setting is frozen for both conditions, preventing it from becoming a hidden second variable. Viewer Notes and Field Guide do not update during the study, and the Judge remains blind to the condition.
+
+## Viewer learning controls
+
+Ordinary Research provides independent Viewer Notes `OFF/CURRENT` and Field Guide `OFF/CURRENT` controls. Experiment Lock freezes exact identity, language, version, content hash and content snapshot; Resume uses only the frozen snapshot.
+
+Prompt Research keeps manual prompt variants and adds a separate Field Guide history mode. History mode lists the six most recent versions for the exact Viewer identity/language and requires manual selection of two to four. Research never creates Viewer Notes or Field Guide versions.
 
 ## v0.7.13 development hardening
 
