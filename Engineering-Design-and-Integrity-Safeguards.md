@@ -2,7 +2,7 @@
 
 > **Project:** AI RV Harness  
 > **Public reference:** v0.7.12  
-> **Current development reference:** v0.7.13 Stage 8 verified baseline / Stage 9 pre-runtime candidate  
+> **Current development reference:** v0.7.13 schema 24 / modularization Stages 1–9 completed  
 > **Last reviewed:** 12 September 2026
 
 This page summarizes the engineering boundaries that protect blind work, evidence, evaluation, persistence, provider calls, and application architecture.
@@ -131,9 +131,9 @@ The native provider implementation is split into adapters, request builders, res
 
 ## 18. Migrations and backup are integrity operations
 
-The development migration chain is `001–023`.
+The development migration chain is `001–024`. Only the exact accepted green v23 boundary receives the controlled v24 upgrade; legacy databases are classified before plugin migration.
 
-Compatibility checks cover fresh migration and representative older-database upgrade paths. Final Stage 9 validation includes migration integrity, backup/restore behavior, controlled purge, and desktop runtime smoke.
+Compatibility checks cover fresh migration, exact-green-v23 → v24, epoch classification, backup/restore behavior and controlled purge. Desktop runtime smoke remains a release gate for each current candidate.
 
 ## Version applicability
 
@@ -154,4 +154,4 @@ Compatibility checks cover fresh migration and representative older-database upg
 
 ## Current final gate
 
-v0.7.13 Stage 8 has passed full GitHub Actions. Stage 9 pre-runtime validation and migration compatibility checks have passed, but the final desktop runtime smoke remains required before the full modularization plan is closed.
+v0.7.13 modularization Stages 1–9 are closed after their accepted automated gates. Later schema 24 and Viewer Learning candidates retain their own GitHub Actions and desktop runtime/release-smoke requirements.
