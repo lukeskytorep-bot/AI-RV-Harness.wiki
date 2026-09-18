@@ -73,11 +73,11 @@ Rust/Tauri tests and Clippy are also required by the project's CI/release workfl
 
 `verify:source` checks source/package invariants, including known filename/Unicode hazards and native include-path integrity.
 
-`verify:ux-data` protects compatibility outcomes from the UX-DATA campaign, including flat Conversations, lifecycle behavior, Viewer Notes source preservation, and controlled purge.
+`verify:ux-data` protects compatibility outcomes from the UX-DATA campaign and Viewer Learning, including flat Conversations, lifecycle behavior, Viewer Notes source preservation, controlled purge, schema 24 markers and the exact-green-v23 upgrade fixture.
 
 ## Database migrations
 
-The current development chain is migrations `001–023`.
+The current development chain is migrations `001–024`. Migration 024 adds Viewer Field Guide persistence. Only the exact accepted green schema 23 boundary follows the controlled v23 → v24 path; legacy public databases are handled by the compatibility epoch gate before plugin migration.
 
 Do not edit historical migration semantics casually. New migration behavior must preserve old-database compatibility and be covered by native migration tests.
 
@@ -106,6 +106,7 @@ Changes should preserve, unless intentionally redesigned:
 - Judge allowlist and score freezing;
 - Research Lock / unblinding order;
 - Viewer Notes Training-only update rule;
+- Field Guide Training-only update rule and Viewer Review → Field Guide Update → Viewer Notes Reflection order;
 - provider retry ownership;
 - historical database compatibility.
 
