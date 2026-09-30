@@ -1,87 +1,38 @@
-# Providers, Models, and AI Monitor
+# Providers, Models and AI Monitor
 
-## Provider support
+AI RV Harness routes model requests through explicit provider configurations and credential bindings. The selected identity remains bound to its trained model route unless the Profile contains another trained identity that the user chooses.
 
-AI RV Harness supports multiple provider families, including:
+## Provider transport
 
-- OpenRouter;
-- OpenAI;
-- Google Generative AI;
-- Anthropic;
-- Z.AI;
-- DeepSeek;
-- Mistral;
-- Blackbox;
-- Custom OpenAI-compatible endpoints.
+The current provider layer supports the provider families exposed by the application, including OpenRouter, OpenAI, Google, Anthropic, Z.AI, DeepSeek, Mistral, Blackbox and Custom OpenAI-compatible endpoints.
 
-Exact model availability, quotas, pricing, and upstream API behavior are controlled by external providers and can change without a Harness release.
+Transport retry is limited and classified. It handles retryable network and provider failures such as temporary rate limits. It is separate from semantic or analytical output recovery.
 
-## Model capabilities
+## Continuation state
 
-The Harness records or uses route capabilities such as:
+Contracted OpenRouter, Google and Anthropic paths can preserve provider-native continuation state. It is:
 
-- context limits;
-- output limits;
-- vision/image input;
-- temperature support;
-- reasoning configuration;
-- modalities;
-- pricing metadata where available.
+- stored separately from visible transcript text;
+- bound to the exact message/event and route fingerprint;
+- size and structure validated before persistence and replay;
+- replayed only on a compatible route.
 
-Do not assume that a model supports every control simply because another provider exposes a parameter with the same name.
+For OpenRouter streaming, consecutive compatible reasoning text/summary fragments are canonicalized into logical blocks. Opaque encrypted or signature-bearing blocks are preserved exactly. Safety block limits apply after canonicalization.
 
-## Reasoning and final content
+## Reasoning controls
 
-Reasoning-capable providers can return internal reasoning separately from the final assistant answer.
+Known exact models use verified reasoning contracts. Unknown models receive only capabilities advertised by the provider; the application does not invent reasoning levels. Dynamic OpenRouter aliases use current provider metadata rather than a permanently pinned historical contract.
 
-The Harness normalizes provider-specific formats into a common response contract. Internal reasoning is kept distinct from final content and is not treated as a valid Monitor instruction or sealed Viewer evidence.
+## Output limits
 
-If reasoning is present but final content is missing/incomplete, the response is treated as incomplete rather than silently accepted.
-
-## Retry ownership
-
-Transport retry has one central owner in the TypeScript provider executor. Rust performs one physical provider attempt per call.
-
-This separation avoids multiplicative retry loops between session controllers, provider adapters, and recovery logic.
-
-Semantic recovery and workflow Resume are separate concepts from transport retry.
+Conversation and RV Session output limits are configured separately in Settings. Training and post-Reveal workflows use their own bounded analytical and learning contracts.
 
 ## AI Monitor
 
-AI Monitor is an independent role for supported automatic protocols.
+The AI Monitor guides supported automatic sessions and evaluates its own work after Reveal. It cannot add new evidence to the sealed blind record. Monitor versioning remains separate from Viewer prompt versioning.
 
-It receives only permitted blind information and returns either:
+## Common provider messages
 
-- exact `CONTINUE_PROTOCOL`; or
-- a non-empty natural-language instruction.
-
-A valid multi-sentence instruction is not shortened merely because it is long. Reasoning separation is a provider-parsing concern, not semantic censorship.
-
-## Credential storage
-
-API secrets are stored through the operating system's native credential store, not in the main SQLite project database.
-
-### v0.7.13 credential binding
-
-The development line strengthens this boundary:
-
-- credential records bind to credential identity, provider kind, and normalized endpoint;
-- fixed providers are tied to native endpoints;
-- Custom OpenAI-compatible credentials are tied to the exact normalized base URL;
-- changing a SQLite provider URL is not sufficient to redirect a stored secret;
-- legacy secret-only entries require explicit rebinding before normal provider use.
-
-This protects against a compromised WebView attempting to use a stored credential with a different provider/endpoint.
-
-## Rust provider modularization
-
-In v0.7.13 development, the large Rust provider implementation was split into clearer modules for:
-
-- adapters;
-- request builders;
-- response parsers;
-- reasoning normalization;
-- transport;
-- native tests.
-
-The public provider behavior is intended to remain compatible while code ownership becomes easier to audit.
+- `429 Too Many Requests`: temporary upstream/provider pool limit; retry later, use BYOK where supported or select another route.
+- `finish_reason: length`: the provider reached its output limit; eligible analytical work may receive one controlled recovery attempt.
+- connection reset while reading the body: the remote host closed the response stream; this is a transport failure, not proof of a model or session logic error.
