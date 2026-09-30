@@ -1,94 +1,48 @@
 # Quick Start and Installation
 
-> **Public release reference:** v0.7.12  
-> **Development note:** v0.7.13 is not yet a public release.
+## 1. Download
 
-## 1. Download from GitHub Releases
+Use the project's GitHub Releases page. Public v0.7.13 assets are available as:
 
-Use the official repository Releases page:
+- Windows NSIS `.exe` and `.msi`;
+- Linux AppImage and `.deb`.
 
-https://github.com/lukeskytorep-bot/AI-RV-Harness/releases
+Do not substitute a development artifact from an Actions run for the published release asset.
 
-The project publishes Windows and Linux packages through its release workflows. Release-specific filenames and compatibility notes belong to the release page, not this Wiki page.
+## 2. Verify
 
-Where an artifact attestation is available, verify it with GitHub CLI:
+Where an attestation is published:
 
 ```bash
 gh attestation verify "PATH_TO_ASSET" --repo lukeskytorep-bot/AI-RV-Harness
 ```
 
-An attestation verifies provenance. It does not replace code signing and does not guarantee defect-free software.
+Attestation proves build provenance; it is not Windows Authenticode signing and does not guarantee software correctness.
 
-## 2. Back up before a significant update
+## 3. First start
 
-AI RV Harness stores primary project data locally. Before a major upgrade, create a current backup from the application.
+Configure a provider connection and API key, load models, select the default Viewer and create a Profile. A new Profile creates:
 
-The development v0.7.13 line uses schema 24. Only the exact compatible green schema 23 boundary upgrades automatically to 24. Public/legacy databases are stopped before migration and offered a preservation/start-fresh path; keep a personal backup and retain v0.7.12 when access to legacy data is required.
+- one Conversation Workspace;
+- one RV Workspace.
 
-## 3. Create or select a Profile
+The optional Human IS-BE name is a display identity, not a provider connection and does not require an API key.
 
-A Profile is the main identity/configuration boundary for the human operator and AI roles. It stores role-specific model choices, prompts, and defaults.
+## 4. Choose the right area
 
-In v0.7.13 development, creation of a Profile also creates its first Workspace automatically.
+- **Conversations:** ordinary chat, attachments and optional read-only Viewer Learning.
+- **RV Sessions:** Manual RV or controlled Automatic RV.
+- **Training:** factory/partial curricula and Viewer learning.
+- **Research:** locked studies and blinded evaluation.
 
-## 4. Configure a provider
+## 5. Data compatibility
 
-Open Settings and configure a supported provider connection or a Custom OpenAI-compatible endpoint.
+The v0.7.13 mainline uses schema 27. The controlled current-epoch path covers exact-green 23→24→25→26→27. Legacy databases are stopped before automatic migration and offered the preservation/start-fresh path. Keep a personal backup before upgrades.
 
-The Harness supports provider-specific capabilities and stores API secrets through the operating system's native credential storage rather than in the project SQLite database.
+## 6. Linux
 
-Do not assume that every model supports:
+For AppImage, make the downloaded file executable if necessary. For DEB, install through the normal package tool for the distribution. Consult the release notes for exact filenames and supported environments.
 
-- vision;
-- temperature;
-- configurable reasoning;
-- identical reasoning-effort names;
-- the same output limits.
+## 7. Privacy
 
-Use the capabilities shown by the selected route and the provider's own documentation.
-
-## 5. Select a Workspace
-
-A Workspace groups related conversations, sources, sessions, and other project activity.
-
-Current v0.7.13 product organization is:
-
-**Profile → Workspace → Conversation or Session**
-
-The previous product-level Thread layer is retained only as legacy database compatibility.
-
-## 6. Choose your first workflow
-
-For ordinary model interaction, start a **Conversation**.
-
-For flexible operator-led RV, use **Manual RV**.
-
-For a controlled blind workflow, use **RV Sessions** and choose a supported protocol such as Full RCP, RV Lite, Telepathic, or Custom.
-
-For repeated practice, use **Training**.
-
-For locked multi-session experiments, use **Research**.
-
-## 7. Use targets carefully
-
-Factory Training Targets are intended for Training. My Targets can be created for ordinary session and research use where supported.
-
-If a target uses an image, include useful text feedback as well when possible. Not every model supports vision.
-
-## 8. Know the blind boundary
-
-In controlled automatic sessions:
-
-1. blind evidence is collected;
-2. pre-Reveal evidence is sealed;
-3. Reveal occurs;
-4. post-Reveal review happens separately;
-5. optional Judge evaluation uses sealed evidence and an allowlisted packet.
-
-Do not manually inject target information into a blind Viewer or Monitor context.
-
-## 9. If something fails
-
-Use the built-in Resume/Retry behavior rather than manually copying state when possible. Completed provider calls and completed workflow stages are intentionally preserved so recovery can continue from the first missing operation.
-
-See [Troubleshooting](Troubleshooting) for common failure modes.
+Application records are local, but prompts and selected content are sent to the external AI provider chosen by the user. Review the provider's own privacy and retention terms.
