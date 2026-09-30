@@ -2,64 +2,59 @@
 
 ## Target types
 
-AI RV Harness distinguishes between bundled and user-managed target material.
+### Factory Training Targets
 
-### Training Targets
+The current factory library contains **94 read-only targets in eight categories**:
 
-The built-in Training library contains 84 read-only targets organized into seven categories. They form a stable curriculum and are intended primarily for Training.
+1. Mountains;
+2. Structures;
+3. Structures in mountain terrain;
+4. Water and combined elements;
+5. Human activity;
+6. Disasters and destruction;
+7. Space;
+8. Mixed targets.
+
+The earlier 84 IDs remain stable. Ten additional targets extend the pack without rewriting historical sessions. Factory targets have paired Polish and English Reveal resources attached to the same canonical identity.
 
 ### My Targets
 
-Users can create local targets with descriptions, categories, and supported images. My Targets can be used in compatible ordinary sessions, partial Training, and Research designs.
-
-Historical evidence is protected. A target that has already become part of protected session or Research data must not be silently edited in a way that rewrites history.
+Users may create local targets for compatible ordinary sessions, Partial Training and Research. My Targets never enter Full Training automatically.
 
 ### Telepathic targets
 
-The application also includes starter material for the Telepathic Protocol and supports compatible user-created telepathic targets.
-
-## Images and text feedback
-
-Not every model supports vision. A target should therefore include useful textual Reveal/feedback when possible rather than depending only on an image.
-
-When image evaluation is required, selected model/Judge routes must support image input.
+Telepathic starter targets form a separate set and are not part of the 94-target Training curriculum.
 
 ## Full Training
 
-Full Training uses the fixed curriculum of all 84 bundled Training Targets.
+One Full Training round contains one randomly selected target from every factory category. The order of the eight sessions is also randomized. A run may contain 1–10 rounds (8–80 sessions).
 
-The run records target order, generated sessions, Reveal information, Viewer review, optional Judge evaluation, progress, and exportable results.
+The complete flattened plan, planner version and round boundaries are frozen before the first call. Resume uses that exact plan and does not rerandomize it.
+
+With repeat avoidance enabled, the maximum round count is constrained by the smallest remaining category pool for the selected Profile. With reuse enabled, history does not remove a target from the pool, while duplicates inside one run are still avoided when possible.
 
 ## Partial Training
 
-Partial Training allows target counts to be selected independently from the factory categories and can include My Targets.
+Partial Training uses explicit counts per factory category and may include My Targets. User targets are excluded from Full Training.
 
-## Resume and checkpoints
+## Viewer learning order
 
-Training uses durable checkpoints. If an interruption occurs, Resume is designed to continue from the first unfinished operation rather than recreating completed work.
+After a qualifying Reveal:
 
-The v0.7.13 development line further hardens Resume so that already completed Viewer review and frozen Judge results can be reused instead of repeating paid provider calls.
+1. Post-Reveal Viewer Review;
+2. Field Guide Update;
+3. Viewer Notes Reflection;
+4. optional AI Judge.
 
-## AI Judge in Training
+Only Training may create new Field Guide or Viewer Notes versions.
 
-Training can use up to three AI Judges where evaluation is enabled. Judge outputs are stored separately from the Viewer evidence and follow the same structured scoring contract used elsewhere.
+## Output and capacity
 
-## Viewer Learning in Training
+- Post-Reveal analytical stages: first allowance 8,192, one recovery allowance 16,384.
+- Field Guide / Viewer Notes generation: selected document capacity + 8,192, then capacity + 16,384.
+- The selected document capacity does not increase.
+- The existing capacity retry remains separate and is not replaced by analytical output recovery.
 
-Viewer Notes and Field Guide updates are deliberately limited to Training.
+## Historical compatibility
 
-After a target is complete, blind evidence is sealed and Reveal is known, the durable learning order is:
-
-1. Viewer post-Reveal Review;
-2. Field Guide Update using the same-language Field Perception Lexicon;
-3. Viewer Notes Reflection.
-
-Each update belongs to the same exact Viewer identity. Capacity validation never silently truncates content, and Resume must not repeat a completed paid stage.
-
-Ordinary RV Sessions and Research do not create Viewer Notes or Field Guide updates.
-
-## Archive and deletion in v0.7.13 development
-
-The development line supports Soft Archive/Restore for Training and My Targets. It also includes Deletion Preview and controlled permanent deletion for supported archived/eligible records.
-
-Historical snapshot/provenance safeguards remain important when data is removed. The goal is to delete the requested product object without corrupting unrelated evidence or leaving the database inconsistent.
+Historical 84-target/seven-session runs keep their recorded planner rules and remain readable/resumable. They are never reinterpreted as eight-session rounds.
