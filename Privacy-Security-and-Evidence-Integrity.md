@@ -1,71 +1,34 @@
-# Privacy, Security, and Evidence Integrity
+# Privacy, Security and Evidence Integrity
 
-## Local-first does not mean offline
+AI RV Harness is local-first. Session records, settings and learning histories are stored in the local application data directory unless the user explicitly exports them or sends content to a selected AI provider.
 
-AI RV Harness stores primary project data locally, but remote-provider workflows transmit the context required for the selected AI call.
+## Provider disclosure
 
-Depending on the workflow, transmitted material can include prompts, sources, attachments, images, Viewer Notes snapshots, sealed evidence, or Reveal material.
+When an AI request is made, the selected provider receives the prompt content, selected attachments and the provider-native continuation data required for that route. Provider policies and account settings apply to those requests.
+
+Continuation state may contain opaque reasoning-related provider data. The application stores no more of it than required for compatible continuation, keeps it outside visible transcripts and validates its size and structure.
 
 ## Credentials
 
-API secrets are stored through the operating system's native credential store rather than in the project SQLite database.
+API credentials use the operating system secret-storage path and are bound to provider/endpoint identity. A legacy or mismatched binding requires explicit rebinding rather than silent reuse.
 
-The v0.7.13 development line additionally binds stored credentials to provider identity and normalized endpoint before native provider calls are authorized.
+## Evidence integrity
 
-## Attachment boundary
+- blind evidence is sealed before Reveal;
+- post-Reveal analysis cannot rewrite it;
+- Training and Research Resume use frozen snapshots and hashes;
+- Judge results and frozen scores are append-only evidence;
+- Research Lock freezes configuration and content;
+- backup/restore and destructive actions use preflight checks.
 
-In the hardened v0.7.13 path, file selection and attachment import are combined on the native side. The selected filesystem path is not returned to the WebView for a later arbitrary-path import call.
+## Attachments and local files
 
-File parsing still uses size/complexity limits and capability checks.
+File type, content and size checks protect attachment and document ingestion. Arbitrary external URLs are rejected by the native layer. Exported packages should still be reviewed before sharing because they may contain session content or personal notes.
 
-## SQLite IPC hardening
+## Privacy Policy
 
-The development line removes general plugin SQL select/execute access from normal production use.
+The application includes local Polish and English Privacy Policy resources under Settings → About. The public project page provides the current published policy. The GitHub repository and GitHub Releases are the authoritative sources for code and release artifacts.
 
-Writes go through a closed registry of named native operations. Reads go through a native SQLite connection opened read-only with SQLite read-only enforcement and `query_only`.
+## Reporting security issues
 
-The intent is to make the WebView unable to turn a generic SQL channel into an unrestricted write bypass.
-
-## Blind evidence
-
-Before Reveal, target information must stay outside Viewer and Monitor provider requests.
-
-At the end of blind work, permitted evidence is sealed and protected from normal later mutation. Post-Reveal discussion is separate.
-
-A local hash is an integrity check, not a remote timestamping service and not proof that the original observation was correct.
-
-## Reveal
-
-Reveal is a controlled state transition. It is not treated as an ordinary chat message.
-
-The session must have sealed pre-Reveal evidence before valid Reveal state is accepted.
-
-## AI Judge
-
-Judge receives a newly constructed allowlisted packet. Sensitive unrelated application state is excluded by construction.
-
-Structured score components are validated, totals are computed by application code, and Research scores are frozen before unblinding.
-
-## Research
-
-Judging and unblinding are separated by data access. The judging path does not need the Blinding Key. The unblinding path is allowed only after required scores are frozen.
-
-## Architecture enforcement
-
-The accepted Stage 8 development baseline adds an automated architecture gate that checks, among other things:
-
-- runtime import cycles;
-- prohibited domain dependencies;
-- private cross-feature imports;
-- concrete storage implementation leakage;
-- provider attempt ownership;
-- canonical shared-component ownership;
-- Rust provider module boundaries.
-
-The accepted Stage 8 audit found zero runtime cycles and no architecture allowlist exceptions.
-
-## Threat-model limits
-
-The safeguards reduce accidental and application-level integrity failures. They do not claim to protect against every malicious action by a user who fully controls the local machine, database files, operating system, or build environment.
-
-For the rationale behind the major design decisions, see [Engineering Design and Integrity Safeguards](Engineering-Design-and-Integrity-Safeguards).
+Follow the private reporting instructions in the repository `SECURITY.md`. Do not publish credentials, private transcripts or exploit details in a public issue.
