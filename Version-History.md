@@ -1,46 +1,33 @@
 # Version History
 
-This Wiki page intentionally stays short. Detailed version-specific changes belong to GitHub Releases:
+GitHub Releases is authoritative for published versions, release dates and downloadable assets. This page summarizes the product line.
 
-https://github.com/lukeskytorep-bot/AI-RV-Harness/releases
+## v0.7.13 — current public release
 
-## Current public release
+Released for Windows and Linux with:
 
-**v0.7.12**
+- SQLite schema 27 and controlled 23→24→25→26→27 epoch;
+- separate Conversation and RV Workspace types;
+- AI Center Field Guide and Viewer Notes histories;
+- 94 factory Training targets in eight categories;
+- paired Polish/English factory Reveals;
+- Training curricula with frozen Resume state;
+- controlled Research and frozen AI Judge evidence;
+- provider-native continuation and OpenRouter stream canonicalization;
+- analytical output recovery separated from capacity retry;
+- Windows and Linux release workflows;
+- local PL/EN Privacy Policy and revised Settings/About layout.
 
-Major public features documented in the Wiki include:
+Windows and Linux packages were built from accepted `main` commit `b13fcc19245bbdc0f334d2ce22815a8c54444607`, passed their release workflows, and completed practical launch testing. See the GitHub Release for assets and the Windows/Linux Artifact Attestations.
 
-- AI Center;
-- experimental Viewer Notes;
-- Viewer Notes Impact Research;
-- Archive/recovery;
-- blind evidence and Judge safeguards;
-- provider reasoning/final-content normalization carried forward from v0.7.11;
-- Windows and Linux distribution.
+## Earlier versions
 
-## Development line
+The repository contains historical checkpoints and release specifications for the 0.6.x and 0.7.x development line. Their schemas, UI descriptions and safety boundaries are historical and should not be used as current v0.7.13 instructions.
 
-**v0.7.13 — not yet released**
+For precise history, consult:
 
-The development line focuses on:
-
-- modular-monolith architecture;
-- repository/storage domain splits;
-- durable Resume improvements;
-- flat Conversations;
-- broader data lifecycle;
-- Viewer Notes source provenance;
-- Viewer Learning with immutable Field Guide history, Training updates and controlled Research snapshots;
-- SQLite schema 24 plus a compatibility epoch for legacy databases;
-- controlled permanent deletion;
-- Rust provider modularization;
-- lazy-loaded heavy routes;
-- WebView/Tauri/SQLite security hardening;
-- architecture-boundary enforcement;
-- completed modularization Stages 1–9 and continuing per-candidate runtime/release validation.
-
-For the precise current state, see [Development Status — v0.7.13](Development-Status-v0.7.13).
-
-## Historical releases
-
-Use GitHub Releases as the source of truth for exact release assets, commit/tag identity, checksums/attestations, and release-specific regression fixes.
+- the repository Releases page;
+- tags and commit history;
+- `docs/checkpoints/`;
+- `docs/specifications/`;
+- immutable implementation reports under `docs/reports/`.
