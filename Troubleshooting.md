@@ -1,109 +1,35 @@
 # Troubleshooting
 
-## Provider returns an empty or incomplete response
+## A provider returns 429
 
-Reasoning-capable models may return internal reasoning separately from final content.
+This normally means the selected endpoint or shared upstream pool is temporarily rate-limited. Wait and retry, configure BYOK if the provider supports it, or select another compatible route/model. It is not a database error.
 
-The Harness treats reasoning without a completed final answer as incomplete. It should not be forwarded as valid Viewer evidence or a Monitor instruction.
+## A response ends with `finish_reason: length`
 
-Try:
+The provider used its available output budget before producing a complete answer. Eligible post-Reveal analytical work has one controlled recovery attempt. Field Guide/Viewer Notes capacity retry is a separate mechanism.
 
-1. verify the selected model route still exists;
-2. refresh provider/model metadata;
-3. check output limits;
-4. use the built-in Retry/Resume path;
-5. inspect diagnostics without copying secrets into a report.
+Some models may consume unusually large outputs while processing the Field Lexicon. The application does not silently change the user's reasoning setting. If both controlled attempts fail, use a model that completes the workflow reliably.
 
-## AI Monitor does not appear
+## The connection was closed by the remote host
 
-Monitor mode is only available on explicitly supported automatic protocol paths.
+Messages such as Windows error 10054 or “error reading a body from connection” mean the remote endpoint closed the stream. The application applies only its bounded transport recovery rules because the provider may already have generated or billed part of the response.
 
-Supported:
+## Continuation validation stops a session
 
-- Full RCP;
-- Telepathic Protocol.
+Provider continuation state is validated before it is stored or replayed. Current OpenRouter streaming canonicalization merges compatible text/summary fragments before the logical block limit is applied. Opaque encrypted/signature blocks remain unchanged.
 
-Not Monitor-driven:
+## An older database is rejected
 
-- RV Lite;
-- Custom Protocol.
+v0.7.13 uses schema 27 and a controlled data-compatibility epoch. Unverified older or inconsistent databases are classified before migrations are loaded. Use the compatibility screen to preserve data and start fresh, or use the matching older application version.
 
-## A model cannot see a target image
+## Linux package does not start
 
-The selected route must advertise vision/image-input capability.
+Verify that the AppImage checksum and attestation match the public release, then grant execute permission with `chmod +x`. For DEB, use the distribution package manager so missing system dependencies are reported. The public v0.7.13 AppImage and DEB were built from the accepted `main` commit and passed practical launch testing, but distribution-specific runtime dependencies may still differ.
 
-Use detailed target text as well as an image whenever possible, especially if sessions may later be evaluated by text-only models.
+## A Profile says the human has no API key
 
-## Session stopped after a provider error
+Human labels do not require a provider or API credential. Provider status belongs to the AI identity. v0.7.13 presents these roles separately.
 
-Use **Continue session** when available. The workflow is designed to reconstruct completed steps and continue at the first missing provider call.
+## Where release files come from
 
-Do not manually restart from the beginning unless you intentionally want a new session.
-
-## Training stopped partway through
-
-Use Training Resume. Completed target checkpoints are durable, and current development logic reuses already completed review/Judge work where safe.
-
-## Judge evaluation is incomplete
-
-Partial Judge recovery keeps completed/frozen results and can run only the missing evaluations when the stored state permits it.
-
-Do not unblind a Research project while required scores are missing.
-
-## Provider credential stopped working after an update
-
-The v0.7.13 development line introduces stronger native credential binding.
-
-Legacy secret-only credentials can require an explicit rebind by entering the API key again in Settings. This preserves the existing provider configuration identity while storing the stronger binding.
-
-## Custom OpenAI-compatible endpoint reports a credential mismatch
-
-The credential is bound to the normalized endpoint. If the endpoint changed, rebind the credential intentionally instead of modifying only the stored provider URL.
-
-## Attachment import fails
-
-Check file type and size. Supported attachment handling applies conservative limits.
-
-In the hardened development flow, selection/import happens natively, so arbitrary filesystem paths cannot be supplied through the old WebView import path.
-
-## Restore is blocked
-
-Parent lifecycle matters. A child object cannot be restored into an invalid archived/missing parent hierarchy.
-
-Restore the required parent first.
-
-## Permanent Delete is not available
-
-Permanent deletion is a v0.7.13 development feature and is not the same as the public v0.7.12 archive workflow.
-
-Where supported, use Deletion Preview before controlled purge.
-
-## Old database contains Thread data
-
-This is expected. The current product no longer exposes Thread / ChatThreadGroup as a normal level, but legacy `thread_group_id` data are intentionally retained for compatibility.
-
-Do not manually delete legacy tables/columns.
-
-## Linux AppImage does not start
-
-Confirm executable permission:
-
-```bash
-chmod +x AI.RV.Harness_*.AppImage
-```
-
-Very old hardware or graphics stacks can also affect Tauri/WebView startup independently of application logic.
-
-## Still unsure?
-
-When reporting a problem, include:
-
-- Harness version;
-- operating system;
-- workflow (Conversation, Training, Research, RV Session, etc.);
-- provider/model route;
-- whether the issue happened before or after Reveal;
-- visible error message;
-- whether Resume/Retry was attempted.
-
-Do **not** include API keys or other secrets.
+Use GitHub Releases as the authoritative source. Do not treat a locally built or branch-only package as the published release unless its checksums and commit match the release entry.
