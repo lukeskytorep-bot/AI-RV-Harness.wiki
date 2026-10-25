@@ -1,38 +1,61 @@
 # Providers, Models and AI Monitor
 
-AI RV Harness routes model requests through explicit provider configurations and credential bindings. The selected identity remains bound to its trained model route unless the Profile contains another trained identity that the user chooses.
+The source supports native adapters for OpenRouter, OpenAI, Google, Anthropic, Z.AI, DeepSeek, Mistral, Blackbox and Custom OpenAI-compatible endpoints. A deployment must actually support the required chat/model/capability contract; an HTTP URL alone is not proof of compatibility. Custom connections normally use max_tokens and may explicitly choose max_completion_tokens for that connection.
 
-## Provider transport
+Credentials bind to provider/endpoint identity. Reasoning controls are exact-model/advertised capability contracts, not invented settings. An output allowance can be limited by the chosen endpoint/model and available input context. Reasoning may consume that allowance.
 
-The current provider layer supports the provider families exposed by the application, including OpenRouter, OpenAI, Google, Anthropic, Z.AI, DeepSeek, Mistral, Blackbox and Custom OpenAI-compatible endpoints.
+## Current preferred allowances
 
-Transport retry is limited and classified. It handles retryable network and provider failures such as temporary rate limits. It is separate from semantic or analytical output recovery.
+| Operation | First / recovery |
+| --- | --- |
+| Conversation | 16,384 default; one-time legacy 8,000/8,192 upgrade, later deliberate reductions preserved |
+| Manual RV | 32,768 → 49,152 |
+| Automatic blind RV / classic Training Viewer | 16,384 → 32,768 |
+| Judge / post-Reveal / classic Training Review | 32,768 → 49,152 |
+| Field Guide / Viewer Notes | C+32,768 → C+49,152; C fixed |
+| Live Monitor | 16,384 → 32,768 |
+| New fixed-lead Telepathy Reveal/comments/final reflection | 32,768 → 49,152 |
+| Other new fixed-lead stages / sharing consent | 16,384 → 32,768 / 8,192 → 16,384 |
 
-## Continuation state
+Frozen Research/telepathic policies keep their saved version, including older pairs. [Current Workflows](https://github.com/lukeskytorep-bot/AI-RV-Harness/blob/main/docs/architecture/CURRENT_WORKFLOWS_v0.7.14_EN.md) owns the detailed compatibility table.
 
-Contracted OpenRouter, Google and Anthropic paths can preserve provider-native continuation state. It is:
+## Transport and continuation
 
-- stored separately from visible transcript text;
-- bound to the exact message/event and route fingerprint;
-- size and structure validated before persistence and replay;
-- replayed only on a compatible route.
+Rust performs one physical attempt; TS classifies retry. Partial streamed text is not accepted evidence. Full rejected output can be known finished without being usable; unknown physical outcomes are not erased by a later response. Native cancellation and actual abort diagnoses remain separate from provider failures.
 
-For OpenRouter streaming, consecutive compatible reasoning text/summary fragments are canonicalized into logical blocks. Opaque encrypted or signature-bearing blocks are preserved exactly. Safety block limits apply after canonicalization.
+Continuation is stored outside visible transcripts, bounded/validated and tied to exact messages/events and compatible fingerprints. OpenRouter text fragments may be conservatively canonicalized; opaque signature/encrypted state remains exact. Contracted Anthropic replay is limited to append-only frozen Session/Resume prefixes; it is not universally enabled for dynamic Conversation/post-Reveal contexts.
 
-## Reasoning controls
+Private reasoning is not a final answer. Literal think tags inside JSON remain data. A bounded final-channel learning candidate can be retained/exported for offline review without exposing private reasoning.
 
-Known exact models use verified reasoning contracts. Unknown models receive only capabilities advertised by the provider; the application does not invent reasoning levels. Dynamic OpenRouter aliases use current provider metadata rather than a permanently pinned historical contract.
+AI Monitor operates only on supported monitored flows. It cannot rewrite sealed Viewer evidence, and classic Training/Research do not gain an extra live Monitor role from the budget table.
 
-## Output limits
 
-Conversation and RV Session output limits are configured separately in Settings. Training and post-Reveal workflows use their own bounded analytical and learning contracts.
+## OpenRouter additional sampling parameters
 
-## AI Monitor
+OpenRouter Viewer profiles can optionally enable additional sampling controls for `top_p`, `top_k`, and `seed`. They are disabled by default. Auto is represented by omission of the field, not by a numeric substitute; therefore manual zero remains distinct from Auto where the API contract permits zero.
 
-The AI Monitor guides supported automatic sessions and evaluates its own work after Reveal. It cannot add new evidence to the sealed blind record. Monitor versioning remains separate from Viewer prompt versioning.
+The existing Viewer temperature control remains separate and is never enabled/disabled by the additional-sampling section. These OpenRouter Profile controls are not automatically inherited by separately configured AI Monitor or AI Judge roles. Custom endpoints have a separate explicit contract described below.
 
-## Common provider messages
+The UI preserves manual values when the selected model changes. If the selected model reports a parameter as unsupported or unknown while the section is enabled, profile save is blocked for that active manual value until the user explicitly returns that parameter to Auto, selects a compatible model, or disables the section. Disabled values may remain stored but are inactive.
 
-- `429 Too Many Requests`: temporary upstream/provider pool limit; retry later, use BYOK where supported or select another route.
-- `finish_reason: length`: the provider reached its output limit; eligible analytical work may receive one controlled recovery attempt.
-- connection reset while reading the body: the remote host closed the response stream; this is a transport failure, not proof of a model or session logic error.
+At execution time, manual sampling requires confirmed capability at the concrete OpenRouter endpoint level and the normal context/prompt/output/reasoning constraints must still fit. Small requests also run the capability preflight when any additional sampler is manual. Unknown sampling capability fails closed before dispatch. `provider.require_parameters=true` is added only for active manual additional sampling.
+
+A fixed seed can improve within-route repeatability but does not promise identical outputs across different providers, endpoint variants, model revisions, routing decisions or backend implementations. Manual sampling may narrow eligible endpoints and therefore can change availability, latency or price.
+
+## Application identification in provider requests
+
+Provider requests do not add `HTTP-Referer`, `X-OpenRouter-Title` or `X-Title` application-attribution headers. The shared native HTTP client does not set an application-specific `User-Agent`. This applies to new requests after installing a build containing this change; it does not alter historical OpenRouter activity.
+
+The API key still authenticates your account. The label displayed for unattributed requests is controlled by OpenRouter; the application does not send a literal `Anonymous` title. Model routing, sampling settings and session behavior are unchanged.
+
+## Custom OpenAI-compatible endpoints
+
+Use a Custom connection for a server that implements the required OpenAI-compatible chat API. The server must support the fields you choose; the Harness does not add capabilities to a model or server.
+
+Temperature can use provider default (omit temperature) or an explicit manual value. Custom reasoning has Default, On and Off: On/Off sends the explicit boolean reasoning control and suppresses a competing effort setting; Default retains the ordinary supported effort/default path. The exact endpoint must support that payload. Custom top_p, top_k and seed are forwarded through their separate validated request path; the OpenRouter route-qualification policy above is not proof of Custom server support.
+
+Custom connections can opt into streaming and explicitly choose the maximum-output field max_tokens (compatibility default) or max_completion_tokens. These choices are scoped to the Custom connection and do not change native provider adapters. A settings control or an HTTP 200 alone cannot prove a server honored it. Resume retains frozen settings and rejects incompatible route changes.
+
+## Recovery limits
+
+Ordinary provider retry, semantic output recovery and local persistence recovery have different owners. Telepathic automatic mode and Research Judge use saved domain grants with extra executor retries disabled. A failed local save after an accepted response is not a reason to send that response's request again. See [Sessions](Sessions-and-Protocols), [Research](Research-and-AI-Judge) and [Troubleshooting](Troubleshooting).
