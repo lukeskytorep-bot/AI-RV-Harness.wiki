@@ -1,40 +1,35 @@
 # Engineering Design and Integrity Safeguards
 
-## Current boundary
+Version 0.7.14 source: schema 34, through Automatic Recovery S3 AUDIT_FIX_1. See the full [engineering record](https://github.com/lukeskytorep-bot/AI-RV-Harness/blob/main/docs/architecture/ENGINEERING_DESIGN_AND_INTEGRITY_SAFEGUARDS.md) and [Developer Guide](https://github.com/lukeskytorep-bot/AI-RV-Harness/blob/main/docs/development/README.md).
 
-- v0.7.13 current public release;
-- SQLite schema 27;
-- modularization Stages 1–9 completed;
-- UX-DATA and architecture gates active.
+- Blind Viewer/Monitor packets exclude target and Reveal until evidence is sealed. Telepathic receiver packets also exclude hidden geography and other receivers' blind answers.
+- Immutable Session snapshots, sealed evidence, Research Lock, frozen Judge scores and learned versions are not silently replaced by current defaults.
+- Judge receives a constructed allowlist packet and uses the fixed 3+3+2+2 rubric. Scores freeze before Research unblinding.
+- Transport retry, semantic recovery and domain repair have explicit owners. Classic optional learning shares one durable two-dispatch allowance instead of multiplying these mechanisms.
+- failed_preserved is distinct from NO_CHANGE and from execution interruption. Stop and DB/ownership/hash/identity failures remain interruptions. Unknown optional-learning results in Classic Training preserve memory without resending or operator approval; unknown essential calls retain their recovery contract.
+- response_finished proves full transport, not semantic validity/commit. Every physical outcome matters; accepted results replay before missing work.
+- Final answer, reasoning, continuation and diagnostics are separate data classes. Bounded final candidates do not authorize copying private reasoning into evidence.
+- Native classic heartbeat renews every 10 seconds with TTL 45 seconds; owner/version/expiry fencing remains. Loss/DB failure/destruction cancels bound transport and rejects late writes. Other leases retain their own contracts.
+- Named native writes, controlled purge, backups and additive migration tests protect persistence. No broad architecture exceptions are required.
 
-## Blind evidence
+Automated green checks, actual Windows smoke and published release provenance answer different questions. Record each separately on the exact candidate and do not infer scientific accuracy from software correctness.
 
-Target and Reveal data must remain outside Viewer and Monitor requests until the blind evidence is sealed. Post-Reveal review, Judge evaluation and later discussion are separate evidence domains.
+## Windows Tauri incident and maintenance decision — 17 October 2026
 
-## Immutable and frozen state
+Training sometimes closed completely around Reveal or window interaction. The original EXE showed APPCRASH 0xC000001D and a UD2 reference-count trap, strongly matching Tauri Context cloning thread-affine state. A matched dump/PDB was unavailable, so the full corruption sequence is not proven. The affected versions were tauri 2.11.5, runtime-wry 2.11.4, tao 0.35.3 and wry 0.55.1.
 
-Session snapshots, sealed evidence, Research Lock, frozen Judge scores and immutable Viewer Learning versions cannot be silently replaced by later Profile changes.
+The repair pins a local runtime source: the strong event-loop target stays on its owner thread; dispatchers carry private atomic weak tokens and check thread identity before upgrade. Shared ownership observers use 2-second visible / 10-second hidden polling without overlap; only Acquire allocates a loss channel. Native heartbeat and write/dispatch fences remain. Extra IPC could increase overhead and exposure to the runtime bug; polling reduction alone does not prove memory safety.
 
-## Provider execution layers
+A newer Tauri version may replace this patch only after its released fix and resolved dependencies are checked against owner-thread access, clone/drop and teardown guarantees. Review the replacement separately, update lockfile and patch gates, retain equivalent tests and IPC improvements, and repeat standalone Windows IPC/Reveal/Stop/Resume/minimize acceptance. Record the replacement version and evidence. Do not remove the local protection solely because a new release exists.
 
-Three mechanisms remain separate:
+## Automatic Training continuity decision — 17 October 2026
 
-1. **transport retry** for classified network/upstream failures;
-2. **analytical output recovery** for incomplete/length-limited semantic output;
-3. **domain recovery** such as JSON repair or learning-document capacity retry.
+Later hardening had blocked unattended Training on optional learning and introduced duplicate warnings. We selectively restored automatic progression while retaining larger accepted budgets, evidence and native persistence safeguards. Invalid JSON/schema/capacity output uses only the existing bounded recovery; if it still fails, preserve the previous document/absence, audit failed_preserved and continue. Never pretend an invalid proposal succeeded. An unknown optional-learning result is preserved without another paid call or a manual resolution gate. Missing optional Review skips dependent learning and continues. Actual Stop/ownership/database/hash/identity failures remain distinct.
 
-They must not recursively multiply one another.
+Keep detailed learning diagnostics in AI Center / Field Guide / Viewer Notes histories, not repeated beneath Training. Models can fail to shorten notes or count tokens; this must not stop the curriculum. Do not automatically overflow Guide content into Notes or increase capacities. Prompt improvements are deferred.
 
-## Provider continuation
+Edward reported a completed approximately 20-minute Training and verified that Stop did not close the repaired app. Earlier Stop/crash coincidence is not a proven Stop-handler defect. This is user scenario feedback, not a full controlled benchmark or complete Windows soak. See [Troubleshooting](Troubleshooting) and the repository engineering record above for future regression requirements.
 
-Continuation state is persisted outside visible transcripts and tied to the exact assistant message or session event. Replay requires a compatible provider configuration, credential, endpoint, model and format fingerprint.
+## Recovery availability and persistence — 23 October 2026
 
-OpenRouter streaming canonicalization merges only confirmed contiguous text/summary deltas. Opaque encrypted/signature blocks remain unchanged. Limits are applied to the canonical logical state, with independent byte/depth/node guardrails.
-
-## Database compatibility
-
-`verify:ux-data` and native tests protect the exact-green 23→24→25→26→27 path, historical data ownership, flat Conversation hierarchy, controlled purge and factory-target classification.
-
-## Release integrity
-
-Full frontend, architecture, Rust and Clippy checks are mandatory. Windows and Linux packages must be produced from the same accepted `main` commit and verified through their attestations and desktop runtime smoke.
+S1–S3 separates received answers from local write errors. Stable-owner RAM and durable receipts can complete locally without another model call. A RAM-only receipt can be lost on process exit; a remote retry may incur another charge. Shared Research availability distinguishes this local path from another transport attempt. Judge completion, validation markers and requests are position scoped, including identical model routes. Accepted scores/learning and frozen experiment inputs stay immutable. See [Research](Research-and-AI-Judge) and the repository [S3 contract](https://github.com/lukeskytorep-bot/AI-RV-Harness/blob/main/docs/development/AUTOMATIC_RECOVERY_S3_EN.md).
