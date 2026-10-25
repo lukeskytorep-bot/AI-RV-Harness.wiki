@@ -1,6 +1,6 @@
 # Development Status — v0.7.13
 
-> **Current public release.** Windows and Linux packages were built from accepted `main` commit `b13fcc19245bbdc0f334d2ce22815a8c54444607`.
+> **Historical public v0.7.13 release record (30 September 2026).** Windows and Linux packages were built from accepted `main` commit `b13fcc19245bbdc0f334d2ce22815a8c54444607`.
 
 ## Current boundary
 
@@ -46,3 +46,7 @@ Attestations:
 
 - Windows: <https://github.com/lukeskytorep-bot/AI-RV-Harness/attestations/51409244>
 - Linux: <https://github.com/lukeskytorep-bot/AI-RV-Harness/attestations/51414231>
+
+## Current development source
+
+This page retains schema-27 release claims as dated historical evidence. It does not describe the current version 0.7.14/schema-34 source or verify today's release listing. See [Current development status](Development-Status).
