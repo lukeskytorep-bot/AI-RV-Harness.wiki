@@ -1,47 +1,19 @@
 # AI Center and Viewer Learning
 
-AI Center manages AI identities, provider bindings, the AI Monitor and two separate learning objects: Field Guide and Viewer Notes.
+AI Center shows identities, AI Monitor and two distinct versioned memories: Field Guide and Viewer Notes. Each Viewer identity is bound to Profile, credential identity, provider, exact model route and role. Memory never transfers silently to another model/key/role.
 
-## Field Guide
+## Field Guide and Notes
 
-The Field Guide is the Viewer's compact learned description of how it personally perceived and distinguished field elements. It is built from completed Training, with the matching PL or EN AI Field Perception Lexicon used as reference material.
+Field Guide is learned perceptual guidance. Viewer Notes are operational lessons and recurring observations. They do not replace locked identity/vocabulary/protocol instructions. Both have immutable version histories, capacity constraints and frozen session snapshots. Field Guide restoration creates an auditable new version from old content; Notes restoration records activation of an existing version.
 
-- versions are immutable;
-- the user controls capacity;
-- restore creates a new version;
-- sessions use a frozen snapshot;
-- Research reads it without updating it.
+Only classic Training updates them after its own Reveal/Viewer Review, before Judge. Ordinary RV, Conversations, Research and AI–AI Telepathic Training consume permitted snapshots read-only. Notes reflection receives the exact session Viewer prompt and exact post-update/preserved Guide checkpoint; a later active version cannot substitute for it.
 
-## Viewer Notes
+## Failed updates
 
-Viewer Notes store concise operational lessons and recurring observations that the Viewer wants to retain. They are not a copy of the Field Guide, Locked Core Identity, Locked Base Vocabulary or protocol instructions.
+Each memory kind has at most two dispatched requests per session/packet across transport retry and all repairs. An invalid second proposal is failed_preserved, not model NO_CHANGE. The previous exact version/absence stays and Training continues. A failure to create the first Notes version leaves no version; it does not create an empty one.
 
-Training order is:
+Detailed separate failure causes stay in AI Center learning histories and exports. Training does not duplicate memory-warning lists or failure counters. Capacity never increases with generation headroom and documents are not truncated. Current headroom is C+32,768 → C+49,152. Stop and DB/ownership/hash/identity errors remain interruptions. Classic Training preserves unknown optional-learning outcomes without another request or operator confirmation; essential workflow uncertainty follows its own contract.
 
-1. post-Reveal Viewer review;
-2. Field Guide update or `NO_CHANGE`;
-3. Viewer Notes reflection or `NO_CHANGE`;
-4. optional Judge work.
+Research freezes its chosen Notes/Guide at Lock, including exact content/version/hash. Prompt Research can compare 2–4 selections from the six most recent exact-identity/language Guide versions. Research never creates learning versions.
 
-The Viewer Notes reflection receives both the exact Viewer system prompt used in the session and the exact Field Guide checkpoint selected after the Training update. Resume does not substitute a later active version.
-
-## Where learning may change
-
-| Area | Uses learning | May update learning |
-|---|---:|---:|
-| Training | Yes | Yes, after completed post-Reveal work |
-| Conversations | Optional, default on when available | No |
-| Ordinary RV Sessions | Yes when selected by the flow | No |
-| Research | Controlled frozen selection | No |
-
-An identity with learning enabled but without a completed Training package is shown as incomplete rather than treated as trained.
-
-## Capacity and recovery
-
-Field Guide and Viewer Notes keep their configured document capacity. Analytical output budgets add controlled headroom; capacity validation and its final retry remain a separate mechanism.
-
-## Related pages
-
-- [Targets and Training](Targets-and-Training)
-- [Research and AI Judge](Research-and-AI-Judge)
-- [Privacy, Security and Evidence Integrity](Privacy-Security-and-Evidence-Integrity)
+See [Training](Targets-and-Training), [Research](Research-and-AI-Judge) and [privacy/integrity](Privacy-Security-and-Evidence-Integrity).
