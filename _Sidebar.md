@@ -1,23 +1,14 @@
-### AI RV Harness Wiki
-
-**User guide**
 - [Home](Home)
-- [Quick Start & Installation](Quick-Start-and-Installation)
-- [Sessions & Protocols](Sessions-and-Protocols)
-- [Targets & Training](Targets-and-Training)
-- [AI Center & Viewer Learning](AI-Center-and-Viewer-Learning)
-- [Research & AI Judge](Research-and-AI-Judge)
-- [Providers, Models & AI Monitor](Providers-Models-and-AI-Monitor)
-
-**Data & trust**
-- [Data Lifecycle, Backup, Restore & Exports](Data-Lifecycle-Backup-Restore-and-Exports)
-- [Privacy, Security & Evidence Integrity](Privacy-Security-and-Evidence-Integrity)
-- [Engineering Safeguards](Engineering-Design-and-Integrity-Safeguards)
-
-**Help**
+- [Quick Start](Quick-Start-and-Installation)
+- [Sessions](Sessions-and-Protocols)
+- [Training](Targets-and-Training)
+- [Viewer Learning](AI-Center-and-Viewer-Learning)
+- [Research and Judge](Research-and-AI-Judge)
+- [Providers and Monitor](Providers-Models-and-AI-Monitor)
+- [Data and Exports](Data-Lifecycle-Backup-Restore-and-Exports)
 - [Troubleshooting](Troubleshooting)
+- [Current Status](Development-Status)
+- [Developers](Development-Architecture-and-Contributing)
+- [Integrity](Engineering-Design-and-Integrity-Safeguards)
+- [Privacy](Privacy-Security-and-Evidence-Integrity)
 - [Version History](Version-History)
-
-**Development**
-- [v0.7.13 Status](Development-Status-v0.7.13)
-- [Architecture & Contributing](Development-Architecture-and-Contributing)
