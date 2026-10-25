@@ -1,60 +1,31 @@
 # Targets and Training
 
-## Target types
+Updated for version 0.7.14, including Training continuity and S1–S3 recovery. Learning budgets and preserve_and_continue are unchanged. [Current status](Development-Status).
 
-### Factory Training Targets
+## Targets and frozen plans
 
-The current factory library contains **94 read-only targets in eight categories**:
+The factory library contains **94 read-only targets in eight categories**: Mountains; Structures; Structures in mountain terrain; Water and combined elements; Human activity; Disasters and destruction; Space; Mixed targets. Stable identifiers and paired PL/EN Reveals preserve earlier history.
 
-1. Mountains;
-2. Structures;
-3. Structures in mountain terrain;
-4. Water and combined elements;
-5. Human activity;
-6. Disasters and destruction;
-7. Space;
-8. Mixed targets.
+Full Training freezes 1–10 rounds of eight sessions, one target per category, before the first call. Partial Training uses explicit category counts and may include My Targets. My Targets never enter Full Training automatically. Repeat avoidance is Profile-scoped; the smallest remaining category pool limits available rounds. Resume never rerandomizes a saved plan. Historical seven-session curricula retain their recorded planner.
 
-The earlier 84 IDs remain stable. Ten additional targets extend the pack without rewriting historical sessions. Factory targets have paired Polish and English Reveal resources attached to the same canonical identity.
+## Classic Training learning
 
-### My Targets
+After Reveal: **Viewer Review → Field Guide Update → Viewer Notes Reflection → optional Judge**. Field Guide and Notes each have a separate durable maximum of **two dispatched requests per session/packet**, including transport retry, output recovery and JSON/capacity repair. Restart does not reset it.
 
-Users may create local targets for compatible ordinary sessions, Partial Training and Research. My Targets never enter Full Training automatically.
+A valid UPDATE creates an immutable version. NO_CHANGE is the model's decision and is not a warning. A known rejected second proposal is recorded as failed_preserved: keep the exact prior memory or its absence and continue to Judge/next target with the real failure retained in existing AI Center histories. A successful Guide is not rolled back when Notes fails. Notes uses the exact Guide checkpoint after this update/preservation.
 
-### Telepathic targets
+Stop and ownership/DB/hash/identity errors still interrupt. Under Classic Training preserve_and_continue, unknown optional-learning results preserve memory and continue without a new paid dispatch or operator resolution. Essential-step unknown dispatch retains its own recovery contract; it must not be blindly retried.
 
-Telepathic starter targets form a separate set and are not part of the 94-target Training curriculum.
+## Budgets and context
 
-## Full Training
+Current Review/Judge allowance: 32,768 → 49,152. Learning: capacity C + 32,768 → C + 49,152, without increasing C. Automatic blind Viewer: 16,384 → 32,768. Actual model/context limits apply; see [provider guide](Providers-Models-and-AI-Monitor).
 
-One Full Training round contains one randomly selected target from every factory category. The order of the eight sessions is also randomized. A run may contain 1–10 rounds (8–80 sessions).
+Training's top breadcrumb is neutral. New-run settings are separate from a saved run's Profile/model. Resume uses the saved identity or refuses an unavailable route. Detailed failed/preserved learning diagnostics remain in AI Center histories; Training does not duplicate warning lists or failure counters. Save also exports the first interrupted Session/checkpoint before any target completes.
 
-The complete flattened plan, planner version and round boundaries are frozen before the first call. Resume uses that exact plan and does not rerandomize it.
+## AI–AI Telepathic Training
 
-With repeat avoidance enabled, the maximum round count is constrained by the smallest remaining category pool for the selected Profile. With reuse enabled, history does not remove a target from the pool, while duplicates inside one run are still avoided when possible.
+This is a separate workflow for 2–6 Profiles. New fixed-lead series freeze the selected lead, participants, routes, learning and per-round geography. Each round locks a new target, permits up to three additional lead-guided cycles, then Reveal/reflections. It reads frozen Field Guide/Notes and never updates them. Legacy series retain their saved protocol/policy.
 
-## Partial Training
+## Continuity after optional learning failure
 
-Partial Training uses explicit counts per factory category and may include My Targets. User targets are excluded from Full Training.
-
-## Viewer learning order
-
-After a qualifying Reveal:
-
-1. Post-Reveal Viewer Review;
-2. Field Guide Update;
-3. Viewer Notes Reflection;
-4. optional AI Judge.
-
-Only Training may create new Field Guide or Viewer Notes versions.
-
-## Output and capacity
-
-- Post-Reveal analytical stages: first allowance 8,192, one recovery allowance 16,384.
-- Field Guide / Viewer Notes generation: selected document capacity + 8,192, then capacity + 16,384.
-- The selected document capacity does not increase.
-- The existing capacity retry remains separate and is not replaced by analytical output recovery.
-
-## Historical compatibility
-
-Historical 84-target/seven-session runs keep their recorded planner rules and remain readable/resumable. They are never reinterpreted as eight-session rounds.
+Malformed or oversized optional learning output must not discard the Session or block the curriculum after allowed recovery. Preserve the previous valid learning state, retain the audit and continue. Classic Training preserve_and_continue also preserves unknown optional-learning outcomes without resending or asking for resolution. An unavailable optional Viewer Review skips dependent learning. Mandatory persistence, identity/evidence integrity, ownership and Stop remain protected. See [Engineering Decisions](Engineering-Design-and-Integrity-Safeguards) for the rationale and [Troubleshooting](Troubleshooting) for symptoms. These changes retain the larger output/document allowances above; future prompt refinements are a separate task.
