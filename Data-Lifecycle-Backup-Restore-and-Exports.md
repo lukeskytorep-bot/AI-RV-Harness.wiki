@@ -1,39 +1,23 @@
 # Data Lifecycle, Backup, Restore and Exports
 
-## Current database boundary
+Version 0.7.14 schema: **34**, registry **001–034**. The native data epoch remains v0.7.13. The schema-27 public baseline is a separate historical record. Current-epoch migration fixtures preserve ownership through Viewer Learning (024), continuation (025), typed Workspaces (026), factory classification (027), telepathy (028), series leases (029), attachment metadata (030) review leases (031), OpenRouter Profile sampling (032), Custom temperature mode (033) and Custom reasoning mode (034). Legacy databases are classified before normal load; do not silently force an unverified migration.
 
-v0.7.13 uses SQLite schema 27. The controlled exact-green chain is:
+## Lifecycle
 
-- 23→24 Viewer Learning;
-- 24→25 provider continuation persistence;
-- 25→26 typed Workspaces;
-- 26→27 factory Training classification.
-
-Legacy databases are classified before normal load and are not silently migrated through the controlled v0.7.13 epoch.
-
-## Active, archived and permanently deleted
-
-Supported primary objects use:
-
-**Active → Archived → Restore or Delete permanently**
-
-Permanent deletion is available only through the controlled purge path after a read-only preview. Sealed, frozen and locked guards remain in force outside that transaction.
+Supported records use **Active → Archived → Restore or Delete permanently**. Permanent deletion requires preview/explicit controlled purge. Sealed/frozen guards remain active outside that transaction. End is not Archive: ending execution retains the run, checkpoint and history while refusing later execution.
 
 ## Backup and restore
 
-Backup validation includes database integrity and expected schema. Restore creates a safety backup before replacement. WAL/SHM sidecars and database lifecycle are handled by native code rather than ordinary WebView file access.
-
-Provider continuation state is part of database backup/restore when present. It is stored outside visible message content, bound to the exact message/event and removed with its owner during controlled purge.
-
-## Target and learning history
-
-- schema 022 preserves immutable Viewer Notes source snapshots;
-- schema 024 stores Field Guide history;
-- schema 027 updates only the known factory classification metadata needed by the current curriculum;
-- stable target IDs and historical session/Research ownership remain intact.
+Use Settings tools and a personal backup before upgrades. Native validation checks integrity/schema; restore creates a safety backup. Native code manages database lifecycle and sidecars. Backup includes owned persisted continuation/metadata. Review the result on test copies before changing your only real database.
 
 ## Exports
 
-Ordinary user exports favor readable formats. Research exports retain technical reproducibility material where needed. Provider-native continuation payloads, API credentials and hidden reasoning/signature state are excluded from ordinary transcripts and exports.
+Ordinary exports favor readable Markdown; Research retains reproducibility details. Provider continuation payloads, secrets and private reasoning are not ordinary transcript content.
 
-Exports may contain prompts, blind evidence, Reveals, targets or personal research material. Review files before sharing them.
+Training export includes accepted sessions and an active interrupted checkpoint/Session, even before the first target completes. summary.md links to checkpoint transcript and learning settlements; JSON details retain exact audit/version/hash/provenance. failed_preserved and NO_CHANGE remain distinct. Unfinished work does not increase completed counts/means. Bounded final-channel learning candidates may be included for offline analysis, without private reasoning.
+
+Telepathic history/export applies role-safe transcript projection and copies only authorized attachments. Opening or exporting history does not call a model. Exports can contain private prompts, targets and Reveals: review them before sharing.
+
+## Recovery data
+
+Transport grants and response receipts use existing journals/configuration records; S1–S3 introduces no extra migration. Backup preserves durable state, not a response that exists only in process memory. Research receipts contain response metadata/text, not plain copies of secret provider continuation. Raw reasoning and secrets are not ordinary transcripts; authorized exports can still contain sensitive content.
