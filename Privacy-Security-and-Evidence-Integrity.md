@@ -23,7 +23,7 @@ API credentials use the operating system secret-storage path and are bound to pr
 
 ## Attachments and local files
 
-File type, content and size checks protect attachment and document ingestion. Arbitrary external URLs are rejected by the native layer. Exported packages should still be reviewed before sharing because they may contain session content or personal notes.
+File type, content and size checks protect attachment and document ingestion. Provider endpoints are explicitly validated/bound; supported attachment and managed-file flows have their own checks. Exported packages should still be reviewed before sharing because they may contain session content or personal notes.
 
 ## Privacy Policy
 
@@ -32,3 +32,8 @@ The application includes local Polish and English Privacy Policy resources under
 ## Reporting security issues
 
 Follow the private reporting instructions in the repository `SECURITY.md`. Do not publish credentials, private transcripts or exploit details in a public issue.
+
+
+## Rejected final output
+
+The development source can retain a bounded final-channel learning candidate with hash/validation for offline analysis. This is separate from private reasoning/continuation. Exported candidates may contain model-provided personal material; inspect them before sharing.
